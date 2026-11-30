@@ -133,8 +133,14 @@ void Day3::PartC_2()
 		MakeLights(lights);
 		current = lights;
 		//
-		// Part C-2.1: copy the vector
+		// Part C-2.1: copy the lights vector to the other vectors
 		//
+		noGreens = lights;
+		noBlues = lights;
+		noReds = lights;
+		RemoveLights(noGreens, ColorChannel::GREEN);
+		RemoveLights(noReds, ColorChannel::RED);
+		RemoveLights(noBlues, ColorChannel::BLUE);
 
 		Map map(engine.Renderer(), 10);
 
@@ -156,16 +162,20 @@ void Day3::PartC_2()
 					switch (e.key.keysym.sym)
 					{
 					case SDLK_KP_1:
-					case SDLK_1://noReds
+					case SDLK_1://copy the noReds to current
+						current = noReds;
 						break;
 					case SDLK_KP_2:
-					case SDLK_2://noGreens
+					case SDLK_2://copy the noGreens to current
+						current = noGreens;
 						break;
 					case SDLK_KP_3:
-					case SDLK_3://noBlues
+					case SDLK_3://copy the noBlues to current
+						current = noBlues;
 						break;
 					case SDLK_KP_4:
-					case SDLK_4://all
+					case SDLK_4://copy the lights to current
+						current = lights;
 						break;
 					case SDLK_KP_5:
 					case SDLK_5://exit

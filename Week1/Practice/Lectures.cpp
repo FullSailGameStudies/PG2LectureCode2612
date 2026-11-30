@@ -39,8 +39,27 @@ void Something(std::string msg, int n = 5)//required parameter
 {
 
 }
+
+void Info(const std::vector<int>& numbers)
+{
+	//size() - the # of items added to the vector
+	//capacity() - the length of the internal array
+	//size <= capacity
+	//you can ONLY access up to size() - 1 for the indexes
+	std::cout << numbers.size() << "/" << numbers.capacity() << "\n";
+}
 int main(int argc, char* args[])
 {
+	std::vector<int> scores;//resize
+	//scores.resize(10);//sets the capacity and creates 10 ints inside the vector
+	scores.reserve(10);//setting the capacity
+	Info(scores);// size: 0  capacity: 0?
+	for (int i = 0; i < 10; i++)
+	{
+		scores.push_back(rand());
+		Info(scores);
+	}
+
 	Day2 day2;
 	int p;
 	Something("Hello");//uses the default value: int n = 5
