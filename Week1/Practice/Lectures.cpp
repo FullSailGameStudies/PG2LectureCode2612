@@ -18,8 +18,9 @@ void PrintVector(const std::vector<int>& nummies)
 	//}
 	for (auto& num : nummies)
 	{
-		std::cout << num << "\n";
+		std::cout << num << " ";
 	}
+	std::cout << "\n";
 
 }
 void Add_Print(int& num)//pass by reference (ALIAS)
@@ -42,6 +43,61 @@ int main(int argc, char* args[])
 
 	numRef += 10;
 	std::cout << nummy << "\n";
+
+	//first index: 0
+	//last index: size()-1
+	std::vector<int> nums{ 1,2,2,2,3,3,4,5,7 };
+	//Iterators
+	//vec.begin() - iterator to the first item
+	//vec.end() - iterator to the one AFTER the last item
+	//iterator to the LAST item is vec.end() - 1
+	//vec.begin() + index - iterator to any item in the vector
+	nums.erase(nums.begin() + 6);//erase requires an iterator
+
+	PrintVector(nums);
+	//erase all '2's from the vector
+	for (int i = 0; i < nums.size(); i++)
+	{
+		if (2 == nums[i])
+		{
+			nums.erase(nums.begin() + i);
+			--i;
+		}
+	}
+	//OR...	
+	for (int i = 0; i < nums.size();)
+	{
+		if (2 == nums[i])
+		{
+			nums.erase(nums.begin() + i);
+		}
+		else
+		{
+			i++;
+		}
+	}
+	//OR...
+	//reverse for loop. start at the end and move to the beginning
+	for (int i = nums.size() - 1; i >= 0; i--)
+	{
+		if (2 == nums[i])
+		{
+			nums.erase(nums.begin() + i);
+		}
+	}
+	//OR... (iterator loop)
+	for (std::vector<int>::iterator i = nums.begin(); 
+		 i != nums.end();)
+	{
+		//access the int that the iterator points to
+		//use * to "dereference" the iterator
+		if (2 == *i)
+		{
+			i = nums.erase(i);
+		}
+		else i++;
+	}
+	PrintVector(nums);
 
 	int menuSelection = 0;
 	std::vector<std::string> menuOptions{

@@ -38,10 +38,31 @@ void Day2::RenderZombies(const std::vector<Zombie>& zeeks) const
 		zeek.Render();
 	}
 }
-
 //
 // Part B-3.1: Add a method definition for KillZombies
 //
+int Day2::KillZombies(std::vector<Zombie>& zeeks, const Player& p1) const
+{
+	int numberKilled = 0;
+	int x2, y2;
+	int x1 = p1.GetXPosition();
+	int y1 = p1.GetYPosition();
+	for (int i = 0; i < zeeks.size(); i++)
+	{
+		Zombie& zeek = zeeks[i];
+		x2 = zeek.GetXPosition();
+		y2 = zeek.GetYPosition();
+		float distance = sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
+		if (distance < 4)
+		{
+			zeeks.erase(zeeks.begin() + i);
+			--i;
+			numberKilled++;
+		}
+	}
+
+	return numberKilled;
+}
 
 
 
@@ -111,6 +132,8 @@ void Day2::PartB(int option)
 								//
 								// Part B-3.3 Call KillZombies
 								//
+								int killed = KillZombies(mobs, player);
+								std::cout << "Steev killed " << killed << " zombies!\n";
 							}
 						}
 						else if (e.key.keysym.sym == SDLK_r)
