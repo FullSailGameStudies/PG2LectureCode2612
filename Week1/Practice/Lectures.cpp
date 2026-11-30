@@ -28,11 +28,26 @@ void Add_Print(int& num)//pass by reference (ALIAS)
 	num += rand();
 	std::cout << num << "\n";
 }
+
+//optional parameter
+//optional argument
+//default parameter
+//default argument
+//they all need to appear at the end of the param list
+//can have as many as needed
+void Something(std::string msg, int n = 5)//required parameter
+{
+
+}
 int main(int argc, char* args[])
 {
 	Day2 day2;
+	int p;
+	Something("Hello");//uses the default value: int n = 5
+	Something("Gotham", 10);//int n = 10
+	Something("BruceW",24);//int n = 24
 
-	int nummy = 10;
+	int nummy;
 	Add_Print(nummy);
 	int& numRef = nummy;//numRef always points to nummy
 
@@ -198,6 +213,7 @@ int main(int argc, char* args[])
 			//
 			// part C-1: Default Parameters
 			//
+			Day3::PartC_1();
 			break;
 		}
 		case 9:
@@ -205,6 +221,7 @@ int main(int argc, char* args[])
 			//
 			// part C-2: Copying Vectors
 			//
+			Day3::PartC_2();
 			break;
 		}
 		case 10:
