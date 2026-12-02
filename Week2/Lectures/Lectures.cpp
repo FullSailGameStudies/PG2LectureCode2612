@@ -5,10 +5,22 @@
 #include "Day6.h"
 #include <Input.h>
 
+void function(int i = 0)
+{
+	//we need an EXIT condition to stop the loop
+	//a way to return from the function w/ out calling function
+	if(i < 100)//loop while p < 100
+	{
+		std::cout << "Our number is " << i << "\n";
+		function(i + 1);//recursive case: when a function calls itself!
+	}
+}
 
 int main(int argc, char* args[])
 {
 	srand(static_cast<unsigned int>(time(NULL)));
+
+	function();
 
 	std::string hello = "Hello Week 2!";
 	for (auto& ch : hello)

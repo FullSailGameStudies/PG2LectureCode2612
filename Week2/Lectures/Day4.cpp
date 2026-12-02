@@ -83,8 +83,20 @@ void Day4::RecursionExample()
 //
 // Part A-1.1
 //
+void Bats(int i = 0)
+{
+	if(i < 100)
+	{
+		std::cout << (char)78 << (char)65 << ' ';
+		//i++ - post-increment  uses 0 then increments i
+		//++i - pre-increment
+		Bats(i+1);
+	}
+}
 void Day4::PartA_1_1()
 {
+	//call it here
+	Bats();
 	char c[] = { '\n', 66, 65, 84, 77, 65, 78, 33, 33 };
 	for (auto ch : c) std::cout << ch;
 
