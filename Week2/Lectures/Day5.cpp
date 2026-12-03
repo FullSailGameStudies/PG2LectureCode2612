@@ -120,6 +120,40 @@ void Day5::PartB_2(int section)
 		//
 		// TODO: (Lecture) Part B-2.1 fill the std::map
 		// 
+		//loop over the vector allLights
+		//	figure out what channel the light belongs to
+		//	is it a red light, a green light, or a blue light
+		for (Light& light : allLights)
+		{
+			ColorChannel lightChannel = ColorChannel::RED;
+			if (light.blue > light.red && light.blue > light.green)
+				lightChannel == ColorChannel::BLUE;
+			else if (light.green > light.red and light.green > light.blue)
+				lightChannel == ColorChannel::GREEN;
+
+			//we have to put the light into the map in its color group
+			//we have to find the color channel in the map
+			//map.find(key)
+			auto foundChannel = groupedColors.find(lightChannel);
+			if (foundChannel == groupedColors.end())
+			{
+				//we need to add the key (channel) + a value (vector)
+				//with the light in it
+				std::vector<Light> channelVector;
+				channelVector.push_back(light);
+				groupedColors[lightChannel] = channelVector;
+			}
+			else
+			{
+				//the key-value are already in the map
+				//access the value (vector) and add the light to it
+				std::vector<Light>& channelVector = foundChannel->second;
+				channelVector.push_back(light);
+
+				//don't do another key lookup if you already have the iterator
+				//groupedColors[lightChannel].push_back(light);
+			}
+		}
 
 
 		switch (section)

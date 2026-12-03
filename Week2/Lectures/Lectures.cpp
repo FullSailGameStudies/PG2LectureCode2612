@@ -4,6 +4,7 @@
 #include "Day5.h"
 #include "Day6.h"
 #include <Input.h>
+#include <map>
 
 void function(int i = 0)
 {
@@ -20,7 +21,65 @@ int main(int argc, char* args[])
 {
 	srand(static_cast<unsigned int>(time(NULL)));
 
-	function();
+	std::vector<int> nums;
+	//std::map requires 2 types:
+	// type of the keys
+	// type of the values
+	//std::map<keyType,valueType>
+	//create a map for storing prices of menu items
+	//keys will be the names of the menu items
+	//values will be the prices
+	std::map<std::string, float> menu;
+
+	//adding items to a map:
+	//1) "easy" way - map[key] = value;
+	menu["BBQ Ribs"] = 14.99f;
+	menu["Spaghetti"] = 12.99f;
+	menu["Spaghetti"] = 10.99f;//will overwrite!
+	//for maps, keys must be unique!
+	//so, we only have 1 Spaghetti and it's value is now 10.99
+
+	//2) "not-easy" way - map.insert(key-value-pair)
+	std::pair<std::string, float> item
+		= std::make_pair("Shrimp Scampi", 24.99f);
+	menu.insert(item);
+	//parts of a pair object:
+	//first and second
+	item.second = 18.99f;
+	auto itemInserted = menu.insert(item);//what happens?
+	//will NOT overwrite!
+	//first is the iterator to the key-value pair in the map
+	//second is a bool indicating IF it was inserted
+	if (itemInserted.second == false)//key was already in the map
+	{
+		std::cout << item.first << " is already on the menu. Are you sure you want to change the price?\n";
+	}
+
+	std::string itemName = "Dino Nuggs";
+	//if key is not in the map, map[key] will ADD IT! with a default value.
+	//float itemPrice = menu[itemName];//lookup the key to get the value
+	//std::cout << itemName << " costs " << itemPrice << "\n";
+
+	//try to 'find' the key first
+	//the find function returns an iterator!!
+	//iterator = map.find(key)
+	//IF the key is found, the iterator "points" to the key-value pair
+	//IF the key is NOT found, the iterator equals the map.end()
+	auto itemIterator = menu.find(itemName);
+	if (itemIterator == menu.end()) //it was NOT found
+	{
+		std::cout << itemName << " is not on the menu. Try McDonald's!\n";
+	}
+	else //if found the key
+	{
+		//how do we access the value using the iterator?
+		float itemPrice = itemIterator->second;
+		std::cout << itemName << " costs " << itemPrice << "\n";
+	}
+
+
+
+	//function();
 
 	std::string hello = "Hello Week 2!";
 	for (auto& ch : hello)
