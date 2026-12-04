@@ -81,7 +81,11 @@ int main(int argc, char* args[])
 		std::cout << item.first << " is already on the menu. Are you sure you want to change the price?\n";
 	}
 
-	std::string itemName = "Dino Nuggs";
+	size_t numberErased = menu.erase("Dino Nuggs");
+	if (numberErased == 0)
+		std::cout << "That's not on the menu.\n";
+
+	std::string itemName = "Shrimp Scampi";
 	//if key is not in the map, map[key] will ADD IT! with a default value.
 	//float itemPrice = menu[itemName];//lookup the key to get the value
 	//std::cout << itemName << " costs " << itemPrice << "\n";
@@ -101,6 +105,8 @@ int main(int argc, char* args[])
 		//how do we access the value using the iterator?
 		float itemPrice = itemIterator->second;
 		std::cout << itemName << " costs " << itemPrice << "\n";
+
+		menu.erase(itemIterator);
 	}
 
 	ShowMenu(menu);
