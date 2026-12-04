@@ -127,9 +127,9 @@ void Day5::PartB_2(int section)
 		{
 			ColorChannel lightChannel = ColorChannel::RED;
 			if (light.blue > light.red && light.blue > light.green)
-				lightChannel == ColorChannel::BLUE;
+				lightChannel = ColorChannel::BLUE;
 			else if (light.green > light.red and light.green > light.blue)
-				lightChannel == ColorChannel::GREEN;
+				lightChannel = ColorChannel::GREEN;
 
 			//we have to put the light into the map in its color group
 			//we have to find the color channel in the map
@@ -167,7 +167,27 @@ void Day5::PartB_2(int section)
 			//
 			// TODO: (Lecture) Part B-2.2 loop over the std::map
 			//
+			for (auto& [colorChannel,channelVector] : groupedColors)	
+			{
+				switch (colorChannel)
+				{
+				case ColorChannel::RED:
+					std::cout << "RED: ";
+					break;
+				case ColorChannel::BLUE:
+					std::cout << "BLUE: ";
+					break;
+				case ColorChannel::GREEN:
+					std::cout << "GREEN: ";
+					break;
+				default:
+					break;
+				}
+				std::cout << channelVector.size() << "\n";
 
+				grouper.DrawLights(screenMap, channelVector, columnRange, column, row);
+			}
+		
 
 			//Update screen
 			engine.Present();

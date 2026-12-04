@@ -17,6 +17,32 @@ void function(int i = 0)
 	}
 }
 
+void ShowMenu(const std::map<std::string, float>& menu)
+{
+	std::cout << "\n\nPG2 Cafe\n";
+	for (auto it = menu.begin(); it != menu.end(); it++)
+	{
+		//how do we access the key + value using the iterator?
+		//use the -> notation on the iterator
+		std::cout << it->first << "   " << it->second << "\n";
+	}
+	std::cout << "\n\n";
+
+	std::cout << "\n\nPG2 Cafe\n";
+	for (auto& kvp : menu)
+	{
+		std::cout << kvp.first << "   " << kvp.second << "\n";
+	}
+	std::cout << "\n\n";
+
+	std::cout << "\n\nPG2 Cafe\n";//structured bindings
+	for (auto& [itemName, itemPrice] : menu)
+	{
+		std::cout << itemName << "   " << itemPrice << "\n";
+	}
+	std::cout << "\n\n";
+}
+
 int main(int argc, char* args[])
 {
 	srand(static_cast<unsigned int>(time(NULL)));
@@ -76,6 +102,8 @@ int main(int argc, char* args[])
 		float itemPrice = itemIterator->second;
 		std::cout << itemName << " costs " << itemPrice << "\n";
 	}
+
+	ShowMenu(menu);
 
 
 
