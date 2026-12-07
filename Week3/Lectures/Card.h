@@ -3,6 +3,40 @@
 class Card
 {
 public:
+	const std::string& Face() const { return face_; }
+	const std::string& Suit() const { return suit_; }
+
+	void Face(const std::string& face)
+	{
+		if (face.size() > 0 and
+			(face == "A" or
+			face == "2" or
+			face == "3" or
+			face == "4" or
+			face == "5" or
+			face == "6" or
+			face == "7" or
+			face == "8" or
+			face == "9" or
+			face == "10" or
+			face == "J" or
+			face == "Q" or
+			face == "K"))
+		{
+			face_ = face;
+		}
+	}
+	void Suit(const std::string& suit)
+	{
+		if (suit.size() > 0 and
+			(suit == "Hearts" or
+				suit == "Diamonds" or
+				suit == "Spades" or
+				suit == "Clubs"))
+		{
+			suit_ = suit;
+		}
+	}
 
 
 private:

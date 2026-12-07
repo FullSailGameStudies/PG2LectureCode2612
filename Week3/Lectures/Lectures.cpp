@@ -3,10 +3,18 @@
 #include "Day7.h"
 #include "Day8.h"
 #include "Input.h"
+#include "Player.h"
 
 
 int main(int argc, char* args[])
 {
+	//creating an instance of the class
+	//a class object
+	Player p1;
+	p1.SetGamerTag("BruceW");
+	p1.Level(100);
+	std::cout << p1.GetGamerTag() << " Lvl: " << p1.Level() << '\n';
+
     std::string hello = "Hello Week 3!";
     for (auto& ch : hello)
     {
