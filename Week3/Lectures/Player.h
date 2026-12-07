@@ -10,6 +10,27 @@ class Player
 	//can have as many of these as you want/need and in any order
 public:
 
+	//constructors (ctor)
+	//you need at least 1 ctor
+	//IF you do NOT add a ctor, the compiler give you a default ctor
+	//	a default ctor does not have parameters
+	//IF you do add a ctor, the compiler's default is no longer created
+	//Can have as many ctors as needed
+	//they can have any access modifier
+	//RULES:
+	//	must be named the same as the class EXACTLY
+	//  cannot have a return type (not even void)
+
+
+	//Player() //a default ctor
+	//{	}
+
+	Player(const std::string& gamerTag);
+	Player(const std::string& gamerTag, float level);
+
+
+
+
 	//the public members are considered the 'interface'
 	//to the class
 
