@@ -44,8 +44,10 @@ public:
 		}
 	}
 
+	virtual int Value() const;
+	void Print() const;
 
-private:
+protected:
 	std::string face_, suit_;
 };
 

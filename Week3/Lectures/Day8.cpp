@@ -5,6 +5,7 @@
 #include "Console.h"
 #include "Input.h"
 #include <GameTextures.h>
+#include <BlackjackCard.h>
 
 
 const int SCREEN_WIDTH = 1024;
@@ -61,6 +62,7 @@ void Day8::PartB_1()
 						//
 						// TODO: Part B-1.2 Create a BlackjackCard object on the stack
 						//
+						BlackjackCard cardyB("Q", "Diamonds");
 
 						pos cardSize = GameTextures::CardSize(scale);
 						int x = 5;
@@ -69,13 +71,15 @@ void Day8::PartB_1()
 						//
 						// TODO: Part B-1.3  call GameTextures::RenderImage with the BlackjackCard object
 						//
-
+						GameTextures::RenderImage(cardyB.Face(), cardyB.Suit(), x, y);
 
 						//
 						// TODO: Part B-1.4 
 						// call the Print method
 						// call the Value method and print the value
 						//
+						cardyB.Print();
+						std::cout << "Value: " << cardyB.Value() << "\n";
 
 						//Update screen
 						engine.Present();

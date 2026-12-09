@@ -1,14 +1,19 @@
 #pragma once
 class Weapon
 {
-private:
+protected://Weapon can see it and ALL classes that inherit from Weapon
 	int mRange;
 	int mDamage;
 
 public:
 	Weapon(int range, int damage);
 
-	virtual void showMe();
+	//RUN-TIME Polymorphism:
+	//Overriding:
+	//1) mark the base function as 'virtual'
+	virtual void showMe() const;
+
+
 	int calcDamage();
 
 	int range() const

@@ -4,10 +4,24 @@
 #include "Day8.h"
 #include "Input.h"
 #include "Player.h"
+#include <Pistol.h>
 
+int Add(int n1, int n2) { return n1 + n2; }
+float Add(float n1, float n2) { return n1 + n2; }
+int Add(int n1, int n2, int n3) { return n1 + n2 + n3; }
 
 int main(int argc, char* args[])
 {
+	Pistol pistol1(100, 200, 5, 15);
+	Pistol pistol2(100, 200, 3, 15);
+	//p1.+(p2)
+	pistol1 = pistol1 + pistol2;//overload the + operator
+
+	pistol1.showMe();//we need showMe to show the Pistol details too
+	//we need to OVERRIDE showMe for the Pistol class
+
+	int sum = Add(5, 2);
+	sum = Add(5, 2, 10);
 	// a pointer is a variable that stores a memory address
 	// to where the value is stored
 	int num = 5, num2 = 10;
