@@ -13,8 +13,12 @@ public:
 	//1) mark the base function as 'virtual'
 	virtual void showMe() const;
 
-
-	int calcDamage();
+	//make this a "pure virtual" function
+	//which makes Weapon an Abstract Base Class
+	//meaning, I cannot create an instance of Weapon
+	//it can ONLY be used as a base class for 
+	//other classes
+	virtual int calcDamage() = 0;
 
 	int range() const
 	{

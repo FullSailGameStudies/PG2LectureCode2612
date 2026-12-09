@@ -1,6 +1,11 @@
 #include "Pistol.h"
 #include <iostream>
 
+int Pistol::calcDamage()
+{
+	return 0;
+}
+
 void Pistol::showMe() const
 {
 	//Kinds of overrides:

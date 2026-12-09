@@ -12,6 +12,10 @@ public:
 	{
 	}
 
+	//Pistol needs to override calcDamage
+	//so that it will not be abstract as well
+	int calcDamage() override;
+
 	Pistol operator+(Pistol& other)
 	{
 		int newRounds = mRounds + other.mRounds;

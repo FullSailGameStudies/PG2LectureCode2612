@@ -17,8 +17,19 @@ int main(int argc, char* args[])
 	//p1.+(p2)
 	pistol1 = pistol1 + pistol2;//overload the + operator
 
+	Pistol currWpn = pistol1;//copying
+	Pistol* currentWeapon;
+	currentWeapon = &pistol1;//pointing
+	//(*currentWeapon).showMe();
+	currentWeapon->showMe();
+	currentWeapon = &pistol2;
+	currentWeapon->showMe();
+
+
 	pistol1.showMe();//we need showMe to show the Pistol details too
 	//we need to OVERRIDE showMe for the Pistol class
+
+	//Weapon wpn(1000, 5000);
 
 	int sum = Add(5, 2);
 	sum = Add(5, 2, 10);
