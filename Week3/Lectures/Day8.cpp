@@ -94,6 +94,7 @@ void Day8::PartB_1()
 						//
 						// TODO: Part B-2.1 Create a BlackjackCard object on the HEAP
 						//
+						BlackjackCard* pCard = new BlackjackCard("Q", "Diamonds");
 
 						pos cardSize = GameTextures::CardSize(scale);
 						int x = 5;
@@ -102,12 +103,22 @@ void Day8::PartB_1()
 						//
 						// TODO: Part B-2.2  call GameTextures::RenderImage with the BlackjackCard Heap object
 						//
+						GameTextures::RenderImage(pCard->Face(), pCard->Suit(), x, y);
+
 
 						//
 						// TODO: Part B-2.3 
 						// call the Print method
 						// call the Value method and print the value
 						//
+						pCard->Print();
+						std::cout << "Value: " << pCard->Value() << "\n";
+
+						//
+						// TODO: Part B-2.4 Cleanup the pointer
+						delete pCard;
+						pCard = nullptr;
+						//delete pCard;
 
 						//Update screen
 						engine.Present();

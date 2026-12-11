@@ -10,6 +10,11 @@ int Add(int n1, int n2) { return n1 + n2; }
 float Add(float n1, float n2) { return n1 + n2; }
 int Add(int n1, int n2, int n3) { return n1 + n2 + n3; }
 
+void Swap(Pistol*& currWpn)
+{
+	//dynamic allocation
+	currWpn = new Pistol(100, 200, 5, 15);//created on the heap
+}
 int main(int argc, char* args[])
 {
 	Pistol pistol1(100, 200, 5, 15);
@@ -20,10 +25,18 @@ int main(int argc, char* args[])
 	Pistol currWpn = pistol1;//copying
 	Pistol* currentWeapon;
 	currentWeapon = &pistol1;//pointing
+	Swap(currentWeapon);
 	//(*currentWeapon).showMe();
 	currentWeapon->showMe();
-	currentWeapon = &pistol2;
-	currentWeapon->showMe();
+	//before we overwrite the memory address, we need to delete
+	//the heap object
+	delete currentWeapon;
+	currentWeapon = nullptr;
+	//currentWeapon = &pistol2;
+	if (currentWeapon != nullptr)
+		currentWeapon->showMe();
+
+	//use unique_ptr or shared_ptr
 
 
 	pistol1.showMe();//we need showMe to show the Pistol details too
@@ -49,7 +62,7 @@ int main(int argc, char* args[])
 	std::cout << pNum << "\n";
 	std::cout << *pNum << "\n";
 
-	
+
 	//creating an instance of the class
 	//a class object
 	//did I call a ctor? yes!
@@ -60,12 +73,12 @@ int main(int argc, char* args[])
 	//p1.Level(100);
 	std::cout << p1.GetGamerTag() << " Lvl: " << p1.Level() << '\n';
 
-    std::string hello = "Hello Week 3!";
-    for (auto& ch : hello)
-    {
-        Console::Write(ch, (ConsoleColor)(rand() % 7 + 1));
-    }
-    std::cout << "\n";
+	std::string hello = "Hello Week 3!";
+	for (auto& ch : hello)
+	{
+		Console::Write(ch, (ConsoleColor)(rand() % 7 + 1));
+	}
+	std::cout << "\n";
 
 	int menuSelection = 0;
 	std::vector<std::string> menuOptions{
