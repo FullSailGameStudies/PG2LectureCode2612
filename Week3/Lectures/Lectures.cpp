@@ -5,6 +5,7 @@
 #include "Input.h"
 #include "Player.h"
 #include <Pistol.h>
+#include <Knife.h>
 
 int Add(int n1, int n2) { return n1 + n2; }
 float Add(float n1, float n2) { return n1 + n2; }
@@ -61,6 +62,25 @@ int main(int argc, char* args[])
 	pNum = &num2;
 	std::cout << pNum << "\n";
 	std::cout << *pNum << "\n";
+
+	//we want a vector to hold our weapons
+	Weapon* wpn = &pistol1;//UPCASTING!
+	//Upcasting: (ALWAYS SAFE!)
+	//	casting an object from a CHILD type to a PARENT type
+	//Downcasting:  (NEVER SAFE!)
+	//	casting an object from a PARENT type to a CHILD type
+	std::vector<Weapon*> inventory;
+	inventory.push_back(&pistol1);//copies a pointer to the pistol1
+	inventory.push_back(&pistol2);
+	inventory.push_back(new Knife(3, 10, true));
+
+	std::cout << "\nJohn Wick's Inventory:\n";
+	//see what's in the inventory
+	for (auto& weapon : inventory)
+	{
+		weapon->showMe();//runtime polymorphism
+	}
+	std::cout << "\n";
 
 
 	//creating an instance of the class
