@@ -70,17 +70,29 @@ int main(int argc, char* args[])
 	//Downcasting:  (NEVER SAFE!)
 	//	casting an object from a PARENT type to a CHILD type
 	std::vector<Weapon*> inventory;
-	inventory.push_back(&pistol1);//copies a pointer to the pistol1
-	inventory.push_back(&pistol2);
+	inventory.push_back(new Pistol(100,500,5,10));//copies a pointer to the pistol1
+	inventory.push_back(new Pistol(50, 200, 2, 2));
 	inventory.push_back(new Knife(3, 10, true));
 
 	std::cout << "\nJohn Wick's Inventory:\n";
 	//see what's in the inventory
 	for (auto& weapon : inventory)
 	{
-		weapon->showMe();//runtime polymorphism
+		if(weapon != nullptr)
+			weapon->showMe();//runtime polymorphism
 	}
 	std::cout << "\n";
+
+	//cleanup our pointers
+	for (auto& weapon : inventory)
+	{
+		delete weapon;//calls the destructor. can only delete HEAP objects
+		weapon = nullptr;
+	}
+
+	{
+		Pistol pewpew(5, 10, 1, 1);
+	}//calls the destructor when pewpew goes out of scope
 
 
 	//creating an instance of the class

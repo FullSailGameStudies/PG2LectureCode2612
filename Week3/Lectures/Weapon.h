@@ -8,6 +8,19 @@ protected://Weapon can see it and ALL classes that inherit from Weapon
 public:
 	Weapon(int range, int damage);
 
+	//destructors:
+	//	special class functions to cleanup (release) resources
+	//	things like heap memory, file pointers, db connections
+	//	can only have 1
+	//  MUST have 1
+	//	the compiler gives us one if we don't create one
+	//	specific name: ~classname
+	//  cannot have parameters
+	//  create a virtual destructor in your base for a class hierarchy
+	//	
+	// child destructors are called first, then parent destructors
+	virtual ~Weapon() = default;
+
 	//RUN-TIME Polymorphism:
 	//Overriding:
 	//1) mark the base function as 'virtual'
