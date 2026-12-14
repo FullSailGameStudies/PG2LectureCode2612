@@ -4,6 +4,7 @@
 #include "Day11.h"
 #include "Input.h"
 #include <filesystem>
+#include <fstream> //fstream, ifstream, ofstream classes
 
 //  std::filesystem::
 namespace fs = std::filesystem;
@@ -14,6 +15,42 @@ int main(int argc, char* args[])
 	for (const auto& entry : fs::directory_iterator(path)) {
 		std::cout << entry.path().extension() << '\n';
 	}
+
+	//3 basic steps when working with files:
+	//1) open the file. this step has 'issues'
+	//	where is the file? how am i opening the file?
+	//	did it work?!
+	//2) read/write the file
+	//3) CLOSE the file!!
+	//	 files are SYSTEM resources.
+	//	 there are a LIMITED number of file handles in the OS
+	//	 Close the FILE ASAP!!
+
+	std::string fileName = "2612.csv";
+	std::string filePath = ".\\";
+	std::string finalPath = filePath + fileName;
+	//for writing files, use ofstream
+	//this line will attempt to create the file at the path location
+	//the path MUST exists. if it does not, it will not work.
+	//(it will NOT create the path)
+	//1) OPEN the file
+	char delimiter = '*';
+	std::ofstream outFile(finalPath);
+	if (outFile.is_open())
+	{
+		//2) write to the file
+		//  use `<<` to write to the file
+		//  `<<` - insertion operator
+		outFile << "Batman rules." << delimiter << 12.7;
+		outFile << delimiter << 42 << delimiter << true;
+		outFile << delimiter << "Aquaman stink.";
+	}
+	else
+		std::cout << finalPath << " could not be opened.\n";
+
+	//3) CLOSE the file
+	outFile.close();
+
 
     std::string hello = "Hello Week 4!";
     for (auto& ch : hello)
