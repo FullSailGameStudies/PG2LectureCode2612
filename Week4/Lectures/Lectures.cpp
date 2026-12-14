@@ -5,6 +5,7 @@
 #include "Input.h"
 #include <filesystem>
 #include <fstream> //fstream, ifstream, ofstream classes
+#include <sstream> //stringstream
 
 //  std::filesystem::
 namespace fs = std::filesystem;
@@ -41,9 +42,12 @@ int main(int argc, char* args[])
 		//2) write to the file
 		//  use `<<` to write to the file
 		//  `<<` - insertion operator
-		outFile << "Batman rules." << delimiter << 12.7;
-		outFile << delimiter << 42 << delimiter << true;
-		outFile << delimiter << "Aquaman stink.";
+		outFile << "Batman" << delimiter << 12.7;
+		outFile << delimiter << 42 << delimiter << true << "\n";
+		outFile << "Aquaman" << delimiter << 4.7;
+		outFile << delimiter << 2 << delimiter << false << "\n";
+		outFile << "Wonder Woman" << delimiter << 54.7;
+		outFile << delimiter << 200 << delimiter << false << "\n";
 	}
 	else
 		std::cout << finalPath << " could not be opened.\n";
@@ -51,13 +55,74 @@ int main(int argc, char* args[])
 	//3) CLOSE the file
 	outFile.close();
 
+	//1) open the file
+	std::ifstream inFile(finalPath);
+	if (inFile.is_open())
+	{
+		//2) READ the file
+		std::string line;
 
-    std::string hello = "Hello Week 4!";
-    for (auto& ch : hello)
-    {
-        Console::Write(ch, (ConsoleColor)(rand() % 7 + 1));
-    }
-    std::cout << "\n";
+		//use the 'eof' function to check if you're at the end-of-file
+		while (not inFile.eof())
+		{
+			//use getline to read the line from the file
+			//reads the STREAM until it hits a \n OR the end of the file
+			std::getline(inFile, line);
+			if (line.empty())
+				continue;
+
+			std::cout << line << "\n";
+
+			//parse the string to get the pieces of data
+			std::string data;
+			std::stringstream lineStream(line);
+			//reads the STREAM until it hits a delimiter OR the end of the stream
+			//Batman rules.*12.7*42*1*Aquaman stink.
+			std::getline(lineStream, data, delimiter);
+			std::cout << data << "\n";
+
+			std::getline(lineStream, data, delimiter);
+			double dVal = std::stod(data);
+			std::cout << dVal << "\n";
+
+			std::getline(lineStream, data, delimiter);
+			int iVal = std::stoi(data);
+			std::cout << iVal << "\n";
+
+			std::getline(lineStream, data, delimiter);
+			//try-catch blocks
+			//the code that MIGHT throw an exception goes into the try block
+			//the code that CATCHES the exception, goes into the catch block
+			//you can catch multiple exceptions with multiple catch blocks
+			try
+			{
+				bool bVal = std::stoi(data);
+				std::cout << bVal << "\n";
+			}
+			catch (const std::exception& ex)
+			{
+				std::cout << "Invalid data format for bool: " << data << "\n";
+				std::cout << ex.what() << "\n";
+			}
+
+
+			//std::getline(lineStream, data, delimiter);
+			//std::cout << data << "\n";
+
+		}
+	}
+	else
+		std::cout << finalPath << " could not be opened.\n";
+
+	//3) CLOSE the file
+	inFile.close();
+
+	std::string hello = "Hello Week 4!";
+	for (auto& ch : hello)
+	{
+		Console::Write(ch, (ConsoleColor)(rand() % 7 + 1));
+	}
+	std::cout << "\n";
 
 	int menuSelection = 0;
 	std::vector<std::string> menuOptions{
@@ -82,7 +147,7 @@ int main(int argc, char* args[])
 			//
 			std::cout << "\n\nPNG Files: \n";
 			for (const auto& entry : fs::directory_iterator(path)) {
-				if(entry.path().extension() == ".png")
+				if (entry.path().extension() == ".png")
 					std::cout << entry.path().filename() << '\n';
 			}
 			break;
