@@ -15,6 +15,18 @@ void SavePosition(const Player& player, std::string fileName, char delimiter)
 	//
 	// Part B-1.3
 	//
+	std::ofstream outPlayer(fileName);
+	if (outPlayer.is_open())
+	{
+		player.SerializeCSV(outPlayer, delimiter);
+		int x, y;
+		player.GetPosition(x, y);
+		std::cout << "\nSave player to " << fileName << "\n";
+		std::cout << x << "," << y << "\n";
+	}
+	else
+		std::cout << fileName << " could not be opened.\n";
+	outPlayer.close();
 }
 void LoadPosition(Player& player, std::string fileName, char delimiter)
 {
@@ -38,7 +50,7 @@ void Day11::PartB()
 	else
 	{
 		std::string robotFileName = "robot.csv";
-		char delimiter = '^';
+		char delimiter = '*';
 		std::cout << "\n\nPart B\n";
 		std::vector<std::string> menuOptions{
 			"Arrow keys to move robot", "1. Serialize robot", "2. Deserialize robot",

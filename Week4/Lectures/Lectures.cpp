@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <fstream> //fstream, ifstream, ofstream classes
 #include <sstream> //stringstream
+#include "Player.h"
 
 //  std::filesystem::
 namespace fs = std::filesystem;
@@ -116,6 +117,26 @@ int main(int argc, char* args[])
 
 	//3) CLOSE the file
 	inFile.close();
+
+	Player p1;
+	p1.MoveDown();
+	p1.MoveDown();
+	p1.MoveDown();
+	p1.MoveLeft();
+	p1.MoveLeft();
+	p1.MoveLeft();
+	p1.MoveLeft();
+	p1.MoveLeft();
+
+	fileName = "player.csv";
+	std::ofstream outPlayer(filePath + fileName);
+	if (outPlayer.is_open())
+	{
+		p1.SerializeCSV(outPlayer, '*');
+	}
+	else
+		std::cout << filePath + fileName << " could not be opened.\n";
+	outPlayer.close();
 
 	std::string hello = "Hello Week 4!";
 	for (auto& ch : hello)

@@ -26,11 +26,13 @@ public:
 	void MoveUp() { worldY--; }
 	void MoveDown() { worldY++; }
 
-	void GetPosition(int& x, int& y)
+	void GetPosition(int& x, int& y) const
 	{
 		x = worldX;
 		y = worldY;
 	}
+
+	void SerializeCSV(std::ofstream& outFile, char delimiter) const;
 
 	void Info();
 private:
