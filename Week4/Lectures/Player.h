@@ -7,6 +7,12 @@ class Player
 public:
 
 	Player() : worldX(0), worldY(0) {}
+	
+	Player(const std::string& csvData, char delimiter)
+	{
+		DeserializeCSV(csvData, delimiter);
+	}
+
 
 	//
 	// Part B-1.1
@@ -33,6 +39,7 @@ public:
 	}
 
 	void SerializeCSV(std::ofstream& outFile, char delimiter) const;
+	void DeserializeCSV(const std::string& csvData, char delimiter);
 
 	void Info();
 private:

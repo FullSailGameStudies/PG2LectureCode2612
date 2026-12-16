@@ -33,6 +33,35 @@ void LoadPosition(Player& player, std::string fileName, char delimiter)
 	//
 	// Part B-2.4
 	//
+	//open the file
+	// read the line from the file
+	// call the deserialize on the player
+	std::ifstream inPlayer(fileName);
+	if (inPlayer.is_open())
+	{
+		std::string line;
+		std::getline(inPlayer, line);
+		player.DeserializeCSV(line, delimiter);
+	}
+	else
+		std::cout << fileName << " could not be opened.\n";
+	inPlayer.close();
+}
+Player LoadPlayer(std::string fileName, char delimiter)
+{
+	std::ifstream inPlayer(fileName);
+	if (inPlayer.is_open())
+	{
+		std::string line;
+		std::getline(inPlayer, line);
+		inPlayer.close();
+		return Player(line, delimiter);
+	}
+	else
+	{
+		std::cout << fileName << " could not be opened.\n";
+		return Player();
+	}
 }
 void Day11::PartB()
 {
@@ -61,7 +90,7 @@ void Day11::PartB()
 		}
 		std::cout << "\nSelect an option: \n";
 
-		Player robbie;
+		Player robbie = LoadPlayer(robotFileName, delimiter);
 		Textures textures;
 		if (textures.LoadSubtextures())
 		{
